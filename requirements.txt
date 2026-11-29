@@ -1,0 +1,11 @@
+# [standard] pulls in fastapi-cli, which is what `fastapi run` needs on the
+# deploy host — plain `fastapi` has no CLI and the container fails at boot.
+fastapi[standard]>=0.141
+sqlalchemy>=2.1
+alembic>=1.20
+psycopg[binary]>=3.3
+pydantic-settings>=2.15
+python-dotenv>=1.0
+# [crypto] brings in `cryptography`, which PyJWT needs to verify the RS256
+# ID tokens Google signs. Without it Google sign-in fails at verification.
+pyjwt[crypto]>=2.9
